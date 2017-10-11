@@ -2,3 +2,23 @@ Using Documentation Within a Template
 ======================================
 To make use of the documentation that has been added to the edmx file, modification of the Entity Framework T4 templates is recommended. This template should be a file with a .tt extension. There may be multiple .tt files added by Entity Framework, so the file containing generation of the data model classes should be edited.
 
+Keep in mind that the following is an example, and is not necessarily going to suit all scenarios.
+
+First, open the template file containing class generation and add the following method somewhere within a code section. This method is responsible for actually writing out the contents of a Documentation element in to an XML documentation [summary](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/xmldoc/summary) section. You may wish to place it at the bottom of the file, just before the final `#>`.
+```c#
+public string WriteDescription(System.Data.Entity.Core.Metadata.Edm.Documentation docs)
+{
+    if (docs == null || String.IsNullOrEmpty(docs.Summary))
+    {
+        return string.Empty;
+    }
+
+    StringBuilder sb = new StringBuilder();
+    sb.AppendLine(CurrentIndent)
+      .AppendLine("/// <summary>")
+      .AppendFormat("/// {0}", docs.Summary).AppendLine()
+      .AppendLine("/// </summary>");
+
+    return sb.ToString();
+}
+```
