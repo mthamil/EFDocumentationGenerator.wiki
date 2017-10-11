@@ -9,6 +9,6 @@ This tool does not require explicit invocation. When using database first with E
 You can verify this by either looking at the raw edmx's Conceptual Model, or in the designer, right clicking an entity or property, selecting Properties, and expanding Documentation. Currently, the Summary property is filled.
 
 To make use of this extra information, the template (.tt) file that generates the entities will require modifications.
-For guidance on modifying the template accordingly, please visit the following page about [template modification](./../Template-Modification)
+For guidance on modifying the template accordingly, please visit the following page about [template modification](./../Template-Modification).
 
 This extension will fail if no App.config or Web.config file containing a connection string exists in the project containing the .edmx file. Therefore, it will currently not work for initial generation, only subsequent updates (unless a valid connection string is placed in a config file beforehand).
