@@ -4,7 +4,7 @@ To make use of the documentation that has been added to the edmx file, modificat
 
 Keep in mind that the following is an example, and is not necessarily going to suit all scenarios.
 
-First, open the template file containing class generation and add the following method somewhere within a code section. This method is responsible for actually writing out the contents of a Documentation element to XML documentation [summary](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/xmldoc/summary) section. You may wish to place it at the bottom of the file, just before the final `#>`.
+First, open the template file containing class generation and add the following method somewhere within a code section. This method is responsible for actually writing out the contents of a Documentation element to an XML documentation [summary](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/xmldoc/summary) section. You may wish to place it at the bottom of the file, just before the final `#>`.
 ```c#
 public string WriteDescription(System.Data.Entity.Core.Metadata.Edm.Documentation docs)
 {
