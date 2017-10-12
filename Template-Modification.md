@@ -13,13 +13,12 @@ public string WriteDescription(System.Data.Entity.Core.Metadata.Edm.Documentatio
         return string.Empty;
     }
 
-    StringBuilder sb = new StringBuilder();
-    sb.AppendLine(CurrentIndent)
+    return new StringBuilder()
+      .AppendLine(CurrentIndent)
       .AppendLine("/// <summary>")
       .AppendFormat("/// {0}", docs.Summary).AppendLine()
-      .AppendLine("/// </summary>");
-
-    return sb.ToString();
+      .AppendLine("/// </summary>")
+      .ToString();
 }
 ```
 
