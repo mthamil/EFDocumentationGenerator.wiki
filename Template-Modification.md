@@ -22,3 +22,50 @@ public string WriteDescription(System.Data.Entity.Core.Metadata.Edm.Documentatio
     return sb.ToString();
 }
 ```
+
+Next, this method will be used in various places throughout the template. These are usually placed before type and type member generation. For example, type generation may look like the following:
+```
+<#=codeStringGenerator.UsingDirectives(inHeader: false)#>
+<#=codeStringGenerator.EntityClassOpening(entity)#>
+```
+To add comments, modify it as in the following:
+```
+<#=codeStringGenerator.UsingDirectives(inHeader: false)#>
+<#=WriteDescription(entity.Documentation)#><#=codeStringGenerator.EntityClassOpening(entity)#>
+```
+Note that a call to `WriteDescription` has been added just before the call to write the entity class name.
+
+For type members such as properties, there are typically multiple loops over different types of property generation. Each site should be modified. The following demonstrate several examples of this:
+
+**Simple Properties**
+```
+    foreach (var edmProperty in simpleProperties)
+    {
+#>
+    <#=WriteDescription(edmProperty.Documentation)#><#=codeStringGenerator.Property(edmProperty)#>
+<#
+    }
+```
+
+**Navigation Properties**
+```
+    foreach (var navigationProperty in navigationProperties)
+    {
+         ...
+#>
+    <#=WriteDescription(navigationProperty.Documentation)#><#=codeStringGenerator.NavigationProperty(navigationProperty)#>
+<#
+    }
+```
+
+**Complex Properties**
+```
+    foreach(var complexProperty in complexProperties)
+    {
+#>
+    <#=WriteDescription(complexProperty.Documentation)#><#=codeStringGenerator.Property(complexProperty)#>
+<#
+    }
+```
+
+... and so on. Then, simply saving the template file should regenerate the code with documentation, if it exists.
